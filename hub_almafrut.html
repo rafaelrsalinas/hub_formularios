@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Hub de Recursos Almafrut</title>
+<style>
+  :root {
+    --primary:     #154f5a;
+    --primary-dark:#0e3840;
+    --accent:      #eda21e;
+    --accent-dark: #c8870f;
+    --light:       #f3fdfa;
+    --light-border:#c8eae2;
+    --gray-bg:     #f0f4f3;
+    --gray-text:   #5a7070;
+    --white:       #fff;
+    --shadow:      0 2px 8px rgba(21,79,90,0.10);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: var(--gray-bg);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+  }
+
+  .app {
+    width: 100%;
+    max-width: 480px;
+    min-height: 100vh;
+    background: var(--white);
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 0 24px rgba(21,79,90,0.10);
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--primary);
+    color: white;
+    padding: 18px 18px 14px;
+  }
+  .header-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+  }
+  .header-logo {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+  .header-logo span { color: var(--accent); }
+  .header-subtitle {
+    font-size: 11px;
+    opacity: 0.75;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+  }
+  .header-back {
+    background: rgba(255,255,255,0.15);
+    border: none;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-family: inherit;
+    margin-bottom: 10px;
+    width: fit-content;
+    transition: background 0.15s;
+  }
+  .header-back:active { background: rgba(255,255,255,0.28); }
+  .header-title {
+    font-size: 17px;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  /* CONTENT */
+  .content {
+    flex: 1;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  /* SECTION LABEL */
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gray-text);
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    padding: 10px 4px 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--light-border);
+  }
+
+  /* BUTTONS */
+  .btn {
+    width: 100%;
+    padding: 16px 18px;
+    border: none;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+    transition: transform 0.1s, filter 0.1s;
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    line-height: 1.3;
+    box-shadow: var(--shadow);
+  }
+  .btn:active { transform: scale(0.97); filter: brightness(0.93); }
+
+  /* Acceso rápido — amber */
+  .btn-quick {
+    background: var(--accent);
+    color: white;
+    justify-content: space-between;
+  }
+  .btn-quick::after { content: '→'; font-size: 16px; opacity: 0.85; }
+
+  /* Categorías — teal oscuro */
+  .btn-category {
+    background: var(--primary);
+    color: white;
+    justify-content: space-between;
+  }
+  .btn-category::after { content: '›'; font-size: 22px; opacity: 0.7; }
+
+  /* Formularios — mint claro */
+  .btn-form {
+    background: var(--light);
+    color: var(--primary-dark);
+    border: 1px solid var(--light-border);
+    justify-content: space-between;
+  }
+  .btn-form::after { content: '↗'; font-size: 13px; opacity: 0.5; }
+
+  /* FOOTER */
+  .footer {
+    padding: 14px 18px;
+    font-size: 12px;
+    color: #b0c4c0;
+    border-top: 1px solid #eaf3f1;
+    text-align: center;
+  }
+
+  /* SCREENS */
+  .screen { display: none; flex-direction: column; min-height: 100vh; }
+  .screen.active { display: flex; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ===== HOME ===== -->
+  <div class="screen active" id="screen-home">
+    <div class="header">
+      <div class="header-inner">
+        <div class="header-logo">Alma<span>frut</span></div>
+        <div class="header-subtitle">Hub de Recursos</div>
+      </div>
+    </div>
+    <div class="content">
+      <div class="section-label">⚡ Acceso rápido</div>
+      <a class="btn btn-quick" href="https://forms.office.com/Pages/ResponsePage.aspx?id=rqsZQlKNoUO1Knu4wcYdDcWTtX-S199AssvAUP-iHrRUNEdBQlRZQ09YTzZVTTJCU1JaSjZGNU9NVS4u" target="_blank">⛽ GASOIL – Rellenar formulario</a>
+      <a class="btn btn-quick" href="https://forms.office.com/Pages/ResponsePage.aspx?id=rqsZQlKNoUO1Knu4wcYdDcWTtX-S199AssvAUP-iHrRUNFZCQzRLUkoyQ0RBQTAzSFU1TUxXM1hPUi4u" target="_blank">🔧 CONTROL RECAMBIOS – Rellenar formulario</a>
+
+      <div class="section-label">📁 Categorías</div>
+      <button class="btn btn-category" onclick="go('screen-taller')">🔧 Taller CERYS</button>
+      <button class="btn btn-category" onclick="go('screen-puestas')">🚀 Puestas en Marcha</button>
+      <button class="btn btn-category" onclick="go('screen-transportes')">🚚 Transportes</button>
+    </div>
+    <div class="footer">Almafrut · CERYS · CYSA</div>
+  </div>
+
+  <!-- ===== TALLER CERYS ===== -->
+  <div class="screen" id="screen-taller">
+    <div class="header">
+      <button class="header-back" onclick="go('screen-home')">← Volver</button>
+      <div class="header-title">🔧 Taller CERYS</div>
+    </div>
+    <div class="content">
+      <div class="section-label">📁 Subcategorías</div>
+      <button class="btn btn-category" onclick="go('screen-recambios')">🔩 Formularios Recambios</button>
+      <button class="btn btn-category" onclick="go('screen-entregas')">✅ Checklists y Entregas</button>
+      <button class="btn btn-category" onclick="go('screen-inkema')">🏭 Mantenimientos INKEMA</button>
+    </div>
+  </div>
+
+  <!-- ===== RECAMBIOS ===== -->
+  <div class="screen" id="screen-recambios">
+    <div class="header">
+      <button class="header-back" onclick="go('screen-taller')">← Taller CERYS</button>
+      <div class="header-title">🔩 Formularios Recambios</div>
+    </div>
+    <div class="content">
+      <div class="section-label">📋 Formularios</div>
+      <a class="btn btn-form" href="https://forms.office.com/Pages/ResponsePage.aspx?id=rqsZQlKNoUO1Knu4wcYdDcWTtX-S199AssvAUP-iHrRUMEJFVVNYU05NMkZIMEI4UTc5RDdPUzdYTS4u" target="_blank">📋 Parte de Garantía Recambios</a>
+      <a class="btn btn-form" href="https://forms.office.com/Pages/ResponsePage.aspx?id=rqsZQlKNoUO1Knu4wcYdDcWTtX-S199AssvAUP-iHrRUNlBMOFc1QTZNTVBZSTU5VzJCNTNIR05PMC4u" target="_blank">↩️ Devolución Recambios Garantías</a>
+    </div>
+  </div>
+
+  <!-- ===== ENTREGAS ===== -->
+  <div class="screen" id="screen-entregas">
+    <div class="header">
+      <button class="header-back" onclick="go('screen-taller')">← Taller CERYS</button>
+      <div class="header-title">✅ Checklists y Entregas</div>
+    </div>
+    <div class="content">
+      <div class="section-label">📋 Formularios</div>
+      <a class="btn btn-form" href="https://forms.office.com/Pages/ResponsePage.aspx?id=rqsZQlKNoUO1Knu4wcYdDcWTtX-S199AssvAUP-iHrRUREtKVkFHMVhZS09DUkhZQlFPSlVENVE4Vy4u" target="_blank">🔄 Entregas y Recogidas</a>
+      <a class="btn btn-form" href="https://forms.office.com/Pages/ResponsePage.aspx?id=rqsZQlKNoUO1Knu4wcYdDcWTtX-S199AssvAUP-iHrRUREhPVVdFODAxM0gwTDJGRDdCOUwyOUg3UC4u" target="_blank">🚜 Inspección de Entrega Toyota</a>
+      <a class="btn btn-form" href="https://forms.office.com/Pages/ResponsePage.aspx?id=rqsZQlKNoUO1Knu4wcYdDcWTtX-S199AssvAUP-iHrRUREZURVNONVVSMDZEQzRHUkZRSVRUN1FLVy4u" target="_blank">✅ Checklist Máquinas en Stock</a>
+      <a class="btn btn-form" href="https://forms.office.com/Pages/ResponsePage.aspx?id=rqsZQlKNoUO1Knu4wcYdDcWTtX-S199AssvAUP-iHrRUN042RFBPVkdXS0tLWkVZTDNRV0VOM1U2QS4u" target="_blank">📋 Checklist Máquinas Contrapesadas</a>
+    </div>
+  </div>
+
+  <!-- ===== INKEMA ===== -->
+  <div class="screen" id="screen-inkema">
+    <div class="header">
+      <button class="header-back" onclick="go('screen-taller')">← Taller CERYS</button>
+      <div class="header-title">🏭 Mantenimientos INKEMA</div>
+    </div>
+    <div class="content">
+      <div class="section-label">📋 Formularios</div>
+      <a class="btn btn-form" href="https://forms.office.com/Pages/ResponsePage.aspx?id=rqsZQlKNoUO1Knu4wcYdDcWTtX-S199AssvAUP-iHrRUQ08zMUo0MFpYQjRNNENESFZaTDhIT0w0RS4u" target="_blank">🚪 Checklist Mantenimiento Puertas</a>
+      <a class="btn btn-form" href="https://forms.office.com/Pages/ResponsePage.aspx?id=rqsZQlKNoUO1Knu4wcYdDcWTtX-S199AssvAUP-iHrRURFU0TVZVVklRM0xHTUpMMFowMExVNDlNRy4u" target="_blank">📐 Checklist Mantenimiento Rampas</a>
+    </div>
+  </div>
+
+  <!-- ===== PUESTAS EN MARCHA ===== -->
+  <div class="screen" id="screen-puestas">
+    <div class="header">
+      <button class="header-back" onclick="go('screen-home')">← Volver</button>
+      <div class="header-title">🚀 Puestas en Marcha</div>
+    </div>
+    <div class="content">
+      <div class="section-label">📋 Formularios</div>
+      <a class="btn btn-form" href="URL_PM_INTERIOR" target="_blank">🏭 Máquinas Interior</a>
+      <a class="btn btn-form" href="URL_PM_ULMA" target="_blank">📦 ULMA y A2C</a>
+      <a class="btn btn-form" href="URL_PM_FLEJADORA" target="_blank">🔗 Flejadora</a>
+      <a class="btn btn-form" href="URL_PM_INKEMA" target="_blank">🏗️ INKEMA</a>
+      <a class="btn btn-form" href="URL_PM_CARRETILLA" target="_blank">🚜 Carretilla</a>
+      <a class="btn btn-form" href="URL_PM_GENERICA" target="_blank">⚙️ Máquina Genérica</a>
+    </div>
+  </div>
+
+  <!-- ===== TRANSPORTES ===== -->
+  <div class="screen" id="screen-transportes">
+    <div class="header">
+      <button class="header-back" onclick="go('screen-home')">← Volver</button>
+      <div class="header-title">🚚 Transportes</div>
+    </div>
+    <div class="content">
+      <div class="section-label">📋 Formularios</div>
+      <a class="btn btn-form" href="https://forms.office.com/Pages/ResponsePage.aspx?id=rqsZQlKNoUO1Knu4wcYdDcWTtX-S199AssvAUP-iHrRURUpDNVY3WTVGRzdLOFNRWkNLMUQzNTY3Vy4u" target="_blank">✅ Control de Transportes</a>
+      <a class="btn btn-form" href="https://forms.office.com/Pages/ResponsePage.aspx?id=rqsZQlKNoUO1Knu4wcYdDcWTtX-S199AssvAUP-iHrRUQkgzVDBZS09EOERSMEQ4OTBJRkpKUVo2Qi4u" target="_blank">⛽ Gasoil Transportes</a>
+    </div>
+  </div>
+
+</div>
+<script>
+  function go(screenId) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(screenId).classList.add('active');
+    window.scrollTo(0, 0);
+  }
+</script>
+</body>
+</html>
